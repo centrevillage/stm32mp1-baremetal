@@ -38,5 +38,6 @@ constexpr I2C_Config I2C_config{};
 
 constexpr uint32_t HSE_Clock_Hz = 24000000;
 constexpr uint32_t MPU_MHz = 650;
+constexpr bool HSE_BypassDigital = false;
 
 } // namespace OSD32BRK

@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 struct SystemClocks {
-	static unsigned init_core_clocks(uint32_t HSE_Clock = 24000000, uint32_t MPU_MHz = 800)
+	static unsigned init_core_clocks(uint32_t HSE_Clock = 24000000, uint32_t MPU_MHz = 800, bool hse_bypass_digital = false)
 	{
 		constexpr uint32_t pll1m = 3;
 		const uint32_t pll1n = (MPU_MHz == 650 ? 81U : 100U);
@@ -30,8 +30,11 @@ struct SystemClocks {
 			while (HSEClockReady::read())
 				;
 
-			// Set Bypass Mode = analog oscillator
-			OscEnableDIGBYP::clear();
+			// Bypass mode: analog (sinewave TCXO) by default; digital (square-wave active oscillator) for boards like Olimex STMP157.
+			if (hse_bypass_digital)
+				OscEnableDIGBYP::set();
+			else
+				OscEnableDIGBYP::clear();
 			OscEnableHSEBYP::set();
 
 			OscEnableHSEON::set();
