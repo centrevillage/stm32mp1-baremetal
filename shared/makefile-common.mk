@@ -45,6 +45,7 @@ CXXFLAGS = $(CFLAGS) \
 		-fno-exceptions \
 		-fno-unwind-tables \
 		-ffreestanding \
+		-include $(SHAREDDIR)/system/cxx_hosted_shim.h \
 		-fno-threadsafe-statics \
 		-mno-unaligned-access \
 		-Werror=return-type \
